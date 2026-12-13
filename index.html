@@ -59,6 +59,7 @@ header.nav{position:sticky; top:0; z-index:50; background:rgba(244,238,229,.82);
 .brand .paw{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:16px}
 .nav-cta{font-family:"Manrope";font-weight:700;font-size:14px;background:var(--ink);color:var(--paper);border:none;padding:11px 18px;border-radius:999px;cursor:pointer;transition:transform .2s, background .2s}
 .nav-cta:hover{background:var(--amber-deep);transform:translateY(-1px)}
+@media(max-width:560px){.nav-about{display:none}}
 
 /* ---------- HERO ---------- */
 .hero{position:relative; background:var(--ink); color:var(--paper); overflow:hidden}
@@ -95,6 +96,10 @@ header.nav{position:sticky; top:0; z-index:50; background:rgba(244,238,229,.82);
 .why-card h3{font-size:24px;color:var(--amber);margin-bottom:6px}
 .why-card p{color:#CFC4B6;font-size:15.5px;margin:0}
 .why-note{margin-top:34px;font-family:"Cormorant";font-style:italic;font-size:clamp(20px,3.4vw,28px);color:#E7DCCC;max-width:34ch;line-height:1.35}
+.about{padding:70px 0;background:var(--card)}
+.about h2{font-size:clamp(28px,4vw,42px);margin:12px 0 18px}
+.about p{max-width:70ch;color:var(--ink-soft);margin:0 0 14px}
+.about .legal{font-size:14px;color:var(--muted)}
 
 /* ---------- GALLERY ---------- */
 .gallery{padding:72px 0 30px}
@@ -114,6 +119,9 @@ header.nav{position:sticky; top:0; z-index:50; background:rgba(244,238,229,.82);
 .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .card-img img{transform:scale(1.05)}
 .ribbon{position:absolute;top:14px;left:14px;z-index:2;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--clay);padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(192,104,90,.7)}
+.card.adopted .ribbon{background:var(--green);box-shadow:none}
+.adopted-grid{column-count:2}
+@media(max-width:560px){.adopted-grid{column-count:1}}
 .species-dot{position:absolute;top:13px;right:14px;z-index:2;width:30px;height:30px;border-radius:50%;background:rgba(251,248,242,.92);display:grid;place-items:center;font-size:15px}
 .card-body{padding:18px 19px 20px}
 .card-body .row1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -145,9 +153,15 @@ header.nav{position:sticky; top:0; z-index:50; background:rgba(244,238,229,.82);
 .help p.intro{color:#C7D3C5;margin:16px 0 0;font-size:16px}
 .help-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .help-list li{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:15px 17px;border-radius:14px}
+.help-list a{display:block;color:inherit;text-decoration:none}
 .help-list .ic{font-size:21px;line-height:1.2}
 .help-list b{display:block;color:#fff;font-size:15.5px}
 .help-list span{color:#BECCBD;font-size:14px}
+.help-list .help-donate{display:block;padding:0}
+.help-donate a{display:flex;gap:13px;padding:15px 17px;border-radius:14px;transition:background .2s}
+.help-donate a:hover{background:rgba(255,255,255,.08)}
+.help-donate a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.help-list .donate-cta{display:inline-flex;margin-top:12px;padding:9px 16px;border-radius:999px;background:var(--amber);color:#1c160f;font-weight:800;font-size:13.5px}
 
 /* ---------- FAQ ---------- */
 .faq{padding:20px 0 76px}
@@ -233,6 +247,7 @@ footer .copy{margin-top:40px;padding-top:22px;border-top:1px solid rgba(244,238,
 <header class="nav">
   <div class="wrap nav-in">
     <a href="#top" class="brand"><span class="paw">🐾</span>Носики</a>
+    <a class="nav-about" href="#about">Про фонд</a>
     <button class="nav-cta" onclick="document.getElementById('gallery').scrollIntoView()">Знайти друга</button>
   </div>
 </header>
@@ -250,6 +265,16 @@ footer .copy{margin-top:40px;padding-top:22px;border-top:1px solid rgba(244,238,
     <div class="hero-stats" id="heroStats"></div>
   </div>
   <div class="faces"><div class="faces-track" id="facesTrack"></div></div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <span class="eyebrow">Про фонд «Носики»</span>
+    <h2>Допомагаємо врятованим тваринам знайти дім.</h2>
+    <p>Ми дбаємо про собак і котів, які опинилися без родини: організовуємо догляд, лікування та знайомство з майбутніми власниками. На цьому сайті можна побачити тварин, які зараз шукають дім, дізнатися їхні історії та залишити запит на знайомство.</p>
+    <p>Ми розповідаємо про особливості кожної тварини, щоб люди могли прийняти відповідальне рішення. Допомогти можна також перетримкою, поширенням історій або донатом на потреби притулку.</p>
+    <p class="legal">Офіційна назва: Благодійна організація «Благодійний фонд «Притулок Носики»» · ЄДРПОУ 45167617.</p>
+  </div>
 </section>
 
 <section class="why">
@@ -284,6 +309,20 @@ footer .copy{margin-top:40px;padding-top:22px;border-top:1px solid rgba(244,238,
   </div>
 </section>
 
+<section class="gallery" id="adopted">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div>
+        <span class="eyebrow">Щасливі новини</span>
+        <h2 style="margin-top:12px">Вже вдома.</h2>
+        <p>Вони знайшли свою родину. Дякуємо всім, хто допоміг — турботою, репостом чи відкритим серцем.</p>
+      </div>
+      <a class="btn btn-ghost" href="#gallery">Подарувати дім іншому другу</a>
+    </div>
+    <div class="masonry adopted-grid" id="adoptedMasonry"></div>
+  </div>
+</section>
+
 <section class="steps">
   <div class="wrap">
     <span class="eyebrow">Просто й безпечно</span>
@@ -309,7 +348,7 @@ footer .copy{margin-top:40px;padding-top:22px;border-top:1px solid rgba(244,238,
         <li><span class="ic">🏠</span><div><b>Передержка</b><span>Тимчасовий дім, поки шукаємо постійний. Іноді саме це рятує життя.</span></div></li>
         <li><span class="ic">🔁</span><div><b>Репост</b><span>Поділись — можливо, саме твій друг знайде тут свого.</span></div></li>
         <li><span class="ic">🦴</span><div><b>Корм і ліки</b><span>Підтримка тих, хто ще чекає у притулку.</span></div></li>
-        <li><span class="ic">💛</span><div><b>Донат</b><span>На лікування, стерилізацію та утримання врятованих.</span></div></li>
+        <li class="help-donate"><a href="https://send.monobank.ua/jar/2vTZ5txnwo" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💛</span><div><b>Донат</b><span>На лікування, стерилізацію та утримання врятованих.</span><br><span class="donate-cta">Підтримати на Monobank ↗</span></div></a></li>
       </ul>
     </div>
   </div>
@@ -318,7 +357,7 @@ footer .copy{margin-top:40px;padding-top:22px;border-top:1px solid rgba(244,238,
 <section class="faq">
   <div class="wrap">
     <h2>Часті запитання</h2>
-    <details><summary>Скільки коштує адопція?<span class="pm">+</span></summary><p>Адопція безкоштовна або символічна — головне, щоб тваринка потрапила в надійні руки. Деталі обговорюємо особисто. <em>(уточни цей пункт під свої правила)</em></p></details>
+    <details><summary>Як відбувається прилаштування?<span class="pm">+</span></summary><p>Залиште запит щодо тварини, яка вам сподобалася. Ми зв’яжемося з вами, розповімо про неї та домовимося про знайомство. Умови прилаштування обговоримо особисто.</p></details>
     <details><summary>Я не в Києві / я в Європі. Це можливо?<span class="pm">+</span></summary><p>Так. Прилаштовуємо по всій Україні та в Європу. Доставку організовуємо за рахунок майбутніх власників.</p></details>
     <details><summary>Тваринки здорові?<span class="pm">+</span></summary><p>Усі оглянуті ветеринаром, більшість стерилізовані/кастровані та щеплені. Про стан кожного розкажемо чесно ще до знайомства.</p></details>
     <details><summary>Я живу в квартирі. Кого можна взяти?<span class="pm">+</span></summary><p>Багатьом нашим друзям квартира чудово підходить. Напиши нам — підкажемо, хто підійде саме тобі.</p></details>
@@ -332,6 +371,7 @@ footer .copy{margin-top:40px;padding-top:22px;border-top:1px solid rgba(244,238,
       <div>
         <div class="brand"><span class="paw">🐾</span>Носики</div>
         <p style="max-width:34ch;margin:0">Притулок для врятованих тварин. Даруємо другий шанс і шукаємо родини тим, хто більше за все хоче дім.</p>
+        <p style="max-width:48ch;font-size:14px">БО «БФ «Притулок Носики»» · ЄДРПОУ 45167617<br>Юридична адреса: 04073, м. Київ, пров. Воїнова Олександра, 5<br>Контакт фонду: <a href="mailto:anna210598@ukr.net">anna210598@ukr.net</a></p>
         <div class="f-social" id="footerSocial"></div>
       </div>
       <div style="max-width:30ch">
@@ -546,9 +586,10 @@ window.__ANIMALS__.unshift({
   age: "5+ років",
   tags: ["Здорова", "Стерилізована", "Спокійна", "Ніжна"],
   location: "Локація уточнюється",
-  ribbon: "Шукає люблячу родину",
+  adopted: true,
+  ribbon: "Знайшла дім",
   senior: true,
-  hook: "Вона просто хоче затишний дім і відчувати себе в безпеці.",
+  hook: "Міла знайшла свою родину. Дякуємо всім, хто допоміг їй стати домашньою!",
   story: "Мілі 5+ років, і вона мріє про свою людину.\n\nМіла — здорова та стерилізована кішечка. Вона спокійна, ніжна та не потребує багато уваги — просто хоче мати затишний дім і відчувати себе в безпеці.\n\nМіла дуже чекає на той самий дім, де її любитимуть і більше ніколи не залишать. Подаруйте Мілі шанс на щасливе життя.",
   photos: [
     "assets/mila/mila-1.jpg",
@@ -569,9 +610,10 @@ window.__ANIMALS__.unshift({
   age: "4 роки",
   tags: ["Стерилізована", "Вакцинована", "Дружня з іншими тваринами", "Любить гратися"],
   location: "Локація уточнюється",
-  ribbon: "Шукає родину",
+  adopted: true,
+  ribbon: "Знайшла дім",
   senior: false,
-  hook: "Жужа — це справжній скарб, який чекає на свою родину!",
+  hook: "Жужа вже вдома! Тепер у неї є власна родина й нова щаслива історія.",
   story: "Жужа — це справжній скарб, який чекає на свою родину! Їй 4 роки, вона стерилізована та вакцинована, а це значить, що Жужа повністю готова до переїзду в новий дім.\n\nЦя дівчинка надзвичайно дружня з іншими тваринами і обожнює гратися. Вона мріє про власний куточок, де її любитимуть і піклуватимуться про неї щодня. Жужа з нетерпінням чекає, щоб дарувати свою безмежну любов і відданість.\n\nВи можете стати тим, хто подарує Жужі справжнє щастя. Вона чекає на свій шанс знайти дім і стати повноцінним членом люблячої родини.\n\nЯкщо ви готові відкрити своє серце для Жужі, будь ласка, зв'яжіться з нами",
   photos: ["assets/zhuzha/zhuzha-1.jpg", "assets/zhuzha/zhuzha-2.jpg", "assets/zhuzha/zhuzha-3.jpg", "assets/zhuzha/zhuzha-4.jpg"],
   card: 2,
@@ -646,14 +688,14 @@ window.__ANIMALS__.unshift({
   name: "Каштанчик",
   species: "dog",
   sex: "Хлопчик",
-  age: "1,6 роки",
-  tags: ["Дружній", "Активний", "Доброзичливий"],
-  location: "Локація уточнюється",
+  age: "1,5 роки",
+  tags: ["Кастрований", "Здоровий", "Активний", "Дружній до всіх", "Потребує активностей"],
+  location: "Київ та область / Україна / Європа",
   ribbon: "Шукає дім",
   senior: false,
-  hook: "Молодий, дружній та активний хлопчик дуже хоче знайти свою людину.",
-  story: "🐾 Каштанчик шукає дім 🏡\n\nКаштанчику 1,6 роки. Він ще зовсім молодий хлопчик, який дуже хоче знайти свою людину ❤️\n\nКаштанчик дружній, активний та доброзичливий. Він готовий дарувати любов, радість і бути поруч зі своєю сім’єю щодня.\n\nУ притулку багато хвостиків, але кожен із них мріє про одне — мати свій дім і людину, яка більше ніколи не залишить.\n\nМожливо, саме Каштанчик — ваш майбутній найкращий друг? 🥹🤎\n\n📩 За інформацією щодо Каштанчика — пишіть нам у приватні повідомлення.\n\nПодаруйте йому шанс на справжнє життя. 🏡❤️",
-  photos: ["assets/kashtanchyk/kashtanchyk-1.jpg", "assets/kashtanchyk/kashtanchyk-2.jpg", "assets/kashtanchyk/kashtanchyk-3.jpg", "assets/kashtanchyk/kashtanchyk-4.jpg"],
+  hook: "Неймовірний активний хлопчик, який грається з цуценятами та захищає їх.",
+  story: "🐾 Каштанчик дуже шукає дім 🫰🏻\n\nУ нього постійно падає одне вушко — це його особливість. Каштанчик дуже активний хлопчик, дружній до всіх. Для цуценятка в притулку він навіть став як тато: грається з ним та захищає.\n\nКаштанчик — неймовірний песик, який потребує активностей 💓\n\nЙому 1,5 роки, він кастрований та здоровий.\n\nКиїв та область, вся Україна 🇺🇦 Європа — можлива доставка також.\n\nЗ ним можна познайомитись у Гостомелі, ми з радістю покажемо вам цього чудового хлопчика.\n\nПишіть в особисті повідомлення 🫰🏻",
+  photos: ["assets/kashtanchyk/kashtanchyk-5.jpg", "assets/kashtanchyk/kashtanchyk-6.jpg", "assets/kashtanchyk/kashtanchyk-7.jpg", "assets/kashtanchyk/kashtanchyk-8.jpg", "assets/kashtanchyk/kashtanchyk-9.jpg", "assets/kashtanchyk/kashtanchyk-1.jpg", "assets/kashtanchyk/kashtanchyk-2.jpg", "assets/kashtanchyk/kashtanchyk-3.jpg", "assets/kashtanchyk/kashtanchyk-4.jpg"],
   card: 0,
   ratio: 1.335
 });
@@ -737,11 +779,45 @@ window.__ANIMALS__.unshift({
   card: 1,
   ratio: 1.333
 });
+window.__ANIMALS__.unshift({
+  id: "liza",
+  name: "Ліза",
+  species: "dog",
+  sex: "Дівчинка",
+  age: "2 роки",
+  tags: ["Ніжна", "Ласкава", "Любить людей", "Ладнає з іншими тваринами"],
+  location: "Локація уточнюється",
+  ribbon: "Шукає дім",
+  senior: false,
+  hook: "Неймовірно ніжна дівчинка, яка любить людей і чудово ладнає з іншими тваринами.",
+  story: "🏡 Ліза шукає дім ❤️\n\nЛізі лише 2 роки, і вона мріє знайти свою родину.\n\nЦя неймовірно ніжна дівчинка дуже любить людей, легко знаходить спільну мову з усіма та чудово ладнає з іншими тваринами. Вона ласкава, добра й завжди готова подарувати свою любов тому, хто відкриє їй серце.\n\nЛіза заслуговує на теплий дім, де її любитимуть і більше ніколи не зрадять.\n\n📩 Якщо ви готові подарувати Лізі родину або знаєте тих, хто шукає вірного друга, напишіть нам. Репост теж може змінити її життя.",
+  photos: ["assets/liza/liza-1.jpg"],
+  card: 0,
+  ratio: 1.333
+});
+window.__ANIMALS__.unshift({
+  id: "rei",
+  name: "Рей",
+  species: "dog",
+  sex: "Хлопчик",
+  age: "8+ років",
+  tags: ["Спокійний", "Потрібен час на довіру", "Насторожений до незнайомих чоловіків"],
+  location: "Локація уточнюється",
+  ribbon: "Шукає дім",
+  senior: true,
+  hook: "Спокійний хлопчик, якому потрібні терпляча родина, тиша та поступове знайомство.",
+  story: "Рею вже 8+ років, але він дуже сподівається, що попереду в нього ще багато щасливих років поруч із власною людиною ❤️\n\nРей — спокійний хлопчик, який любить тишу та поступове знайомство. До незнайомих чоловіків ставиться з насторогою, тому йому потрібен час, щоб звикнути та почати довіряти.\n\nМи шукаємо для Рея терплячу й відповідальну родину, яка не буде квапити його, а подарує йому спокій, турботу та безпеку 🏠\n\n✨ Вік: 8+ років\n🤍 Характер: спокійний, обережний із незнайомцями\n🏡 Мета: знайти люблячий дім назавжди\n\nРей заслуговує зустріти свою людину.\nМожливо, саме ви станете для нього домом? 🐶❤️\n\n📩 За інформацією щодо Рея — пишіть нам у приватні повідомлення.",
+  photos: ["assets/rei/rei-1.jpg"],
+  card: 0,
+  ratio: 1.333
+});
 </script>
 <script>
 (function(){
   var CFG = window.CONFIG || {};
   var DATA = window.__ANIMALS__ || [];
+  var waitingAnimals = DATA.filter(function(a){return !a.adopted});
+  var adoptedAnimals = DATA.filter(function(a){return a.adopted});
 
   /* ---------- PIXELS ---------- */
   if (CFG.META_PIXEL_ID){
@@ -763,14 +839,14 @@ window.__ANIMALS__.unshift({
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   /* ---------- HERO STATS + FACES ---------- */
-  var waiting = DATA.length;
-  var adopted = CFG.ADOPTED_COUNT || 0;
+  var waiting = waitingAnimals.length;
+  var adopted = Math.max(CFG.ADOPTED_COUNT || 0, adoptedAnimals.length);
   var statsHtml = '<span><b>'+waiting+'</b> чекають на дім просто зараз</span>';
   if (adopted>0) statsHtml += '<span><b>'+adopted+'</b> вже знайшли родину</span>';
   $('#heroStats').innerHTML = statsHtml;
 
   var track = $('#facesTrack');
-  var faces = DATA.concat(DATA); // duplicate for seamless loop
+  var faces = waitingAnimals.concat(waitingAnimals); // duplicate for seamless loop
   track.innerHTML = faces.map(function(a){
     return '<div class="face" data-id="'+a.id+'"><img loading="lazy" src="'+a.photos[a.card]+'" alt="'+esc(a.name)+'"><span>'+esc(a.name)+'</span></div>';
   }).join('');
@@ -778,33 +854,34 @@ window.__ANIMALS__.unshift({
   /* ---------- GALLERY ---------- */
   var masonry = $('#masonry');
   function speciesIcon(s){return s==='cat'?'🐱':'🐶'}
+  function cardHtml(a){
+    var ph = a.photos[a.card];
+    var ribbon = '<span class="ribbon">'+(a.adopted?'Вже вдома':'Шукає дім')+'</span>';
+    return '<article class="card'+(a.adopted?' adopted':'')+'" data-id="'+a.id+'">'
+      + '<div class="card-img" style="aspect-ratio:1/'+a.ratio+'">'+ribbon
+      + '<span class="species-dot">'+speciesIcon(a.species)+'</span>'
+      + '<img loading="lazy" src="'+ph+'" alt="'+esc(a.name)+'"></div>'
+      + '<div class="card-body"><div class="row1"><h3>'+esc(a.name)+'</h3><span class="age">'+esc(a.age)+'</span></div>'
+      + '<p class="hook">«'+esc(a.hook)+'»</p>'
+      + '<div class="meta">📍 '+esc(a.location)+'</div>'
+      + '<span class="card-link">'+(a.adopted?'Її історія':'Дізнатися історію')+' <span class="arr">→</span></span>'
+      + '</div></article>';
+  }
   function renderCards(filter){
-    var list = DATA.filter(function(a){
+    var list = waitingAnimals.filter(function(a){
       if(filter==='all') return true;
       if(filter==='senior') return a.senior;
       return a.species===filter;
     });
-    masonry.innerHTML = list.map(function(a){
-      var ph = a.photos[a.card];
-      var ribbon = a.ribbon ? '<span class="ribbon">'+esc(a.ribbon)+'</span>' : '';
-      return '<article class="card" data-id="'+a.id+'">'
-        + '<div class="card-img" style="aspect-ratio:1/'+a.ratio+'">'+ribbon
-        + '<span class="species-dot">'+speciesIcon(a.species)+'</span>'
-        + '<img loading="lazy" src="'+ph+'" alt="'+esc(a.name)+'"></div>'
-        + '<div class="card-body"><div class="row1"><h3>'+esc(a.name)+'</h3><span class="age">'+esc(a.age)+'</span></div>'
-        + '<p class="hook">«'+esc(a.hook)+'»</p>'
-        + '<div class="meta">📍 '+esc(a.location)+'</div>'
-        + '<span class="card-link">Дізнатися історію <span class="arr">→</span></span>'
-        + '</div></article>';
-    }).join('');
-    observeCards();
+    masonry.innerHTML = list.map(cardHtml).join('');
+    observeCards(masonry);
   }
 
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
   },{threshold:.12}) : null;
-  function observeCards(){
-    var cards = masonry.querySelectorAll('.card');
+  function observeCards(container){
+    var cards = container.querySelectorAll('.card');
     if(!io){ cards.forEach(function(c){c.classList.add('in')}); return; }
     cards.forEach(function(c){ io.observe(c); });
   }
@@ -815,6 +892,9 @@ window.__ANIMALS__.unshift({
     b.classList.add('active'); renderCards(b.dataset.f);
   });
   renderCards('all');
+  $('#adopted').hidden = adoptedAnimals.length===0;
+  $('#adoptedMasonry').innerHTML = adoptedAnimals.map(cardHtml).join('');
+  observeCards($('#adoptedMasonry'));
 
   /* ---------- MODAL ---------- */
   var modal = $('#modal'), box = $('#modalBox'), current=null, slide=0;
@@ -829,10 +909,14 @@ window.__ANIMALS__.unshift({
       + '<h2>'+esc(a.name)+note+'</h2>'
       + '<div class="m-loc">📍 '+esc(a.location)+'</div>'
       + '<div class="m-tags">'+a.tags.map(function(t){return '<span class="m-tag">'+esc(t)+'</span>'}).join('')+'</div>'
+      + (a.adopted ? '<p class="m-tag">🏡 Уже знайшла дім</p><p>Дякуємо всім, хто допоміг '+esc(a.name)+' знайти родину!</p><h3>Історія до прилаштування</h3>' : '')
       + '<div class="m-story">'+esc(a.story)+'</div>'
-      + '<div class="m-actions"><button class="btn btn-amber" id="mAdopt">Хочу забрати '+esc(a.name)+'</button></div>';
+      + '<div class="m-actions">'+(a.adopted
+        ? '<a class="btn btn-amber" id="mFindFriend" href="#gallery">Знайти свого друга</a>'
+        : '<button class="btn btn-amber" id="mAdopt">Хочу забрати '+esc(a.name)+'</button>')+'</div>';
     bindGallery(a);
-    $('#mAdopt').onclick = function(){ showForm(a); };
+    if(a.adopted) $('#mFindFriend').onclick = closeModal;
+    else $('#mAdopt').onclick = function(){ showForm(a); };
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
     fire('ViewContent','ViewContent',{content_name:a.name, content_category:a.species});
   }
